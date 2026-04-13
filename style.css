@@ -1,0 +1,116 @@
+:root{
+--header-h:64px;
+--cols: 2fr 2fr 1fr 1.6fr 1fr 1fr 1.2fr;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ height:100%; }
+body{
+background:#fff;
+font-family: 'Inter', sans-serif;
+color:#001f4d;
+}
+
+/* Header */
+header{
+height:var(--header-h);
+display:flex; align-items:center;
+padding:0 20px;
+background:#072a57; color:#fff;
+font-weight:bold; font-size:26px;
+gap:12px;
+}
+header .logo{
+height:63px; width:auto;
+background:#fff; border-radius:10px;
+}
+
+/* Layout */
+.board{
+height:calc(100vh - var(--header-h));
+padding:20px;
+display:grid;
+gap:16px;
+grid-template-columns:repeat(2, 1fr);
+}
+.panel{
+background:rgba(7, 42, 87, 0.14);
+border:1px solid rgba(7, 42, 87, 0.22);
+border-radius:14px;
+box-shadow:0 6px 18px rgba(7,42,87,0.08);
+overflow:hidden;
+display:flex;
+}
+
+/* Table */
+.shop-table{
+width:100%; height:100%;
+border-collapse:collapse;
+table-layout:fixed;
+display:flex; flex-direction:column;
+}
+.shop-table thead{
+flex:0 0 auto;
+background:#072a57; color:#fff;
+}
+.shop-table thead tr{
+display:grid;
+grid-template-columns: var(--cols);
+}
+.shop-table thead th{
+text-align:left;
+padding:12px;
+font-size:18px;
+border-right:3px solid rgba(255,255,255,0.6);
+}
+.shop-table thead th:last-child{ border-right:none; }
+
+.shop-table tbody{
+flex:1 1 auto;
+display:grid;
+grid-auto-rows:64px; /* FIXED row height */
+width:100%;
+}
+.shop-table tbody tr{
+display:grid;
+grid-template-columns: var(--cols);
+align-items:center;
+font-size:17px;
+font-weight:500;
+letter-spacing:1px;
+background:#072a57;
+color:#fff;
+border-bottom:2px solid rgba(255, 255, 255, 0.274);
+}
+.shop-table tbody tr:last-child{ border-bottom:none; }
+
+.shop-table td{
+padding:8px 12px;
+white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+border-right:3px solid rgba(255, 255, 255, 0.6);
+color:#fff;
+}
+.shop-table td:last-child{ border-right:none; }
+
+/* Status */
+.shop-table td.status-cell{ padding:6px 10px; }
+.status-block{
+display:flex; align-items:center; justify-content:center;
+width:100%; height:35px;
+border-radius:5px;
+font-weight:700; font-size:14px; letter-spacing:.2px; color:#fff;
+box-shadow: inset 0 -2px 0 rgba(255, 90, 90, 0.15);
+}
+.status-ok { background:#0eb25a; }
+.status-bad{ background:#d40000; animation:flash-red 1.6s infinite; }
+
+@keyframes flash-red{
+0% { filter:brightness(0.8); }
+50% { filter:brightness(1.8); }
+100% { filter:brightness(0.8); }
+}
+
+/* Responsive */
+@media (max-width: 900px){
+.board{ grid-template-columns:1fr; }
+}
